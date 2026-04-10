@@ -1,0 +1,15 @@
+{
+  "name": "claude-tools",
+  "description": "Comprehensive Claude Code toolkit with FastAPI skills, Brazilian financial integrations, workflow automation, and 46 specialized AI agents",
+  "owner": {
+    "name": "Rafael Kamimura"
+  },
+  "plugins": [
+    {
+      "name": "claude-tools",
+      "source": "./",
+      "description": "Full toolkit with skills, commands, hooks, and 46 specialized agents for Python/FastAPI development, Brazilian financial integrations, and workflow automation",
+      "version": "1.0.0"
+    }
+  ]
+}

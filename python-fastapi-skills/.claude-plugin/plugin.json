@@ -1,0 +1,25 @@
+{
+  "name": "claude-tools",
+  "description": "Comprehensive Claude Code toolkit: FastAPI clean architecture, Brazilian financial integrations, async testing patterns, workflow automation commands, and 46 specialized AI agents",
+  "version": "1.0.0",
+  "author": {
+    "name": "Rafael Kamimura"
+  },
+  "repository": "https://github.com/rafaelkamimura/claude-tools",
+  "license": "MIT",
+  "keywords": [
+    "fastapi",
+    "python",
+    "clean-architecture",
+    "brazilian-finance",
+    "pix",
+    "boleto",
+    "async-testing",
+    "pytest",
+    "workflow",
+    "productivity",
+    "agents",
+    "sso",
+    "authentication"
+  ]
+}

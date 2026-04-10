@@ -1,0 +1,155 @@
+{
+    "version": "1.0",
+    "description": "Global skill activation triggers for Claude Code across all projects",
+    "skills": {
+        "skill-developer": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "Meta-skill for creating and managing Claude Code skills",
+            "promptTriggers": {
+                "keywords": [
+                    "skill system",
+                    "create skill",
+                    "add skill",
+                    "skill triggers",
+                    "skill rules",
+                    "hook system",
+                    "skill development",
+                    "skill-rules.json"
+                ],
+                "intentPatterns": [
+                    "(how do|how does|explain).*?skill",
+                    "(create|add|modify|build).*?skill",
+                    "skill.*?(work|trigger|activate|system)"
+                ]
+            }
+        },
+        "fastapi-clean-architecture": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "FastAPI Clean Architecture patterns for Python backend development",
+            "promptTriggers": {
+                "keywords": [
+                    "fastapi",
+                    "clean architecture",
+                    "domain layer",
+                    "repository pattern",
+                    "dependency injection",
+                    "pydantic",
+                    "sqlalchemy",
+                    "python backend"
+                ],
+                "intentPatterns": [
+                    "(fastapi|clean.*?architecture|backend.*?pattern)",
+                    "(domain|repository|service).*?layer",
+                    "(implement|create|design).*?(fastapi|python.*?backend)"
+                ]
+            },
+            "fileTriggers": {
+                "pathPatterns": [
+                    "src/domain/**/*.py",
+                    "src/infra/**/*.py",
+                    "src/api/**/*.py",
+                    "**/domain/**/*.py",
+                    "**/api/**/*.py"
+                ],
+                "pathExclusions": [
+                    "**/*_test.py",
+                    "**/test_*.py"
+                ]
+            }
+        },
+        "brazilian-financial-integration": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "Brazilian financial system integrations (Boleto, PIX, etc.)",
+            "promptTriggers": {
+                "keywords": [
+                    "boleto",
+                    "pix",
+                    "banco do brasil",
+                    "brazilian payment",
+                    "cpf",
+                    "cnpj",
+                    "parcelamento"
+                ],
+                "intentPatterns": [
+                    "(boleto|pix|brazilian.*?payment)",
+                    "(banco.*?brasil|bb.*?api)",
+                    "(cpf|cnpj).*?validation"
+                ]
+            }
+        },
+        "multi-system-sso-authentication": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "Multi-system SSO authentication with JWT tokens",
+            "promptTriggers": {
+                "keywords": [
+                    "sso",
+                    "authentication",
+                    "jwt",
+                    "oauth",
+                    "session management",
+                    "login system"
+                ],
+                "intentPatterns": [
+                    "(sso|authentication|jwt|oauth)",
+                    "(login|session).*?management",
+                    "(multi.*?system|cross.*?system).*?auth"
+                ]
+            }
+        },
+        "async-testing-expert": {
+            "type": "domain",
+            "enforcement": "suggest",
+            "priority": "high",
+            "description": "Async Python testing with pytest",
+            "promptTriggers": {
+                "keywords": [
+                    "pytest",
+                    "async test",
+                    "testing",
+                    "mock",
+                    "fixture",
+                    "test coverage"
+                ],
+                "intentPatterns": [
+                    "(pytest|async.*?test|testing)",
+                    "(mock|fixture).*?pattern",
+                    "(test.*?coverage|unit.*?test)"
+                ]
+            },
+            "fileTriggers": {
+                "pathPatterns": [
+                    "**/test_*.py",
+                    "**/*_test.py",
+                    "**/tests/**/*.py"
+                ]
+            }
+        }
+    },
+    "notes": {
+        "enforcement_types": {
+            "suggest": "Skill suggestion appears but doesn't block execution",
+            "block": "Requires skill to be used before proceeding (guardrail)",
+            "warn": "Shows warning but allows proceeding"
+        },
+        "priority_levels": {
+            "critical": "Highest - Always trigger when matched",
+            "high": "Important - Trigger for most matches",
+            "medium": "Moderate - Trigger for clear matches",
+            "low": "Optional - Trigger only for explicit matches"
+        },
+        "customization": {
+            "scope": "Global - applies to all projects",
+            "override": "Project-specific skill-rules.json can override these settings",
+            "pathPatterns": "Adjust to match your typical project structures",
+            "keywords": "Add domain-specific terms relevant to your work"
+        }
+    }
+}

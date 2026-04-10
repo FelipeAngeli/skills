@@ -1,0 +1,14 @@
+{
+  "hooks": [
+    {
+      "event": "UserPromptSubmit",
+      "command": "./skill-activation-prompt.sh",
+      "timeout": 5000
+    },
+    {
+      "event": "PostToolUse",
+      "command": "./post-tool-use-tracker.sh",
+      "timeout": 3000
+    }
+  ]
+}
